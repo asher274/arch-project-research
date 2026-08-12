@@ -1,0 +1,437 @@
+sources:
+  - id: us-census-geocoder
+    title: United States Census Geocoder
+    publisher: U.S. Census Bureau
+    authority: primary
+    kind: api
+    url: https://geocoding.geo.census.gov/geocoder/
+    smoke_url: https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?address=350%205th%20Ave%2C%20New%20York%2C%20NY%2010118&benchmark=Public_AR_Current&vintage=Current_Current&format=json
+    regions: [all]
+    domains: [site_identity]
+    auth: none
+  - id: nyc-geosearch
+    title: NYC Planning GeoSearch and Property Address Directory
+    publisher: NYC Department of City Planning Labs
+    authority: primary
+    kind: api
+    url: https://geosearch.planninglabs.nyc/
+    smoke_url: https://geosearch.planninglabs.nyc/v2/search?text=350%20Fifth%20Avenue%20New%20York%20NY%2010118&size=1
+    regions: [nyc]
+    domains: [site_identity]
+    auth: none
+  - id: fema-nfhl
+    title: National Flood Hazard Layer
+    publisher: Federal Emergency Management Agency
+    authority: primary
+    kind: arcgis
+    url: https://www.fema.gov/flood-maps/national-flood-hazard-layer
+    smoke_url: https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer?f=pjson
+    regions: [all]
+    domains: [environmental_hazards, existing_conditions]
+    auth: none
+  - id: usgs-elevation
+    title: USGS Elevation Point Query Service
+    publisher: U.S. Geological Survey
+    authority: primary
+    kind: api
+    url: https://apps.nationalmap.gov/epqs/
+    smoke_url: https://epqs.nationalmap.gov/v1/json?x=-73.98566&y=40.74844&units=Feet&wkid=4326&includeDate=false
+    regions: [all]
+    domains: [existing_conditions, environmental_hazards, site_design_intelligence]
+    auth: none
+  - id: nws-climate
+    title: National Weather Service climate and forecast data
+    publisher: National Weather Service
+    authority: primary
+    kind: api
+    url: https://www.weather.gov/wrh/Climate
+    smoke_url: https://api.weather.gov/points/40.74844,-73.98566
+    regions: [all]
+    domains: [energy, site_design_intelligence]
+    auth: none
+  - id: nps-national-register
+    title: National Register of Historic Places research database
+    publisher: National Park Service
+    authority: primary
+    kind: portal
+    url: https://www.nps.gov/subjects/nationalregister/database-research.htm
+    smoke_url: https://www.nps.gov/subjects/nationalregister/database-research.htm
+    regions: [all]
+    domains: [historic_preservation]
+    auth: none
+  - id: epa-echo
+    title: Enforcement and Compliance History Online
+    publisher: U.S. Environmental Protection Agency
+    authority: primary
+    kind: portal
+    url: https://echo.epa.gov/
+    smoke_url: https://echo.epa.gov/
+    regions: [all]
+    domains: [environmental_hazards]
+    auth: none
+  - id: usfws-wetlands
+    title: National Wetlands Inventory
+    publisher: U.S. Fish and Wildlife Service
+    authority: primary
+    kind: portal
+    url: https://www.fws.gov/program/national-wetlands-inventory/wetlands-mapper
+    smoke_url: https://www.fws.gov/program/national-wetlands-inventory/wetlands-mapper
+    regions: [all]
+    domains: [environmental_hazards]
+    auth: none
+  - id: bts-geospatial
+    title: National Transportation Atlas Database
+    publisher: U.S. Department of Transportation
+    authority: primary
+    kind: catalog
+    url: https://geodata.bts.gov/
+    smoke_url: https://geodata.bts.gov/
+    regions: [all]
+    domains: [site_design_intelligence]
+    auth: none
+
+  - id: nys-tax-parcels
+    title: NYS Tax Parcels Public
+    publisher: New York State GIS Program Office
+    authority: primary
+    kind: arcgis
+    url: https://gis.ny.gov/parcels
+    smoke_url: https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer?f=pjson
+    regions: [nyc, westchester, nassau, suffolk]
+    domains: [site_identity, existing_conditions, private_constraints]
+    auth: none
+  - id: nys-building-code
+    title: New York State Uniform and Energy Codes
+    publisher: New York State Department of State
+    authority: primary
+    kind: portal
+    url: https://dos.ny.gov/building-standards-and-codes
+    smoke_url: https://dos.ny.gov/building-standards-and-codes
+    regions: [nyc, westchester, nassau, suffolk]
+    domains: [building_code_accessibility, energy]
+    auth: none
+  - id: nys-shpo-cris
+    title: Cultural Resource Information System
+    publisher: New York State Historic Preservation Office
+    authority: primary
+    kind: portal
+    url: https://cris.parks.ny.gov/
+    smoke_url: https://cris.parks.ny.gov/
+    regions: [nyc, westchester, nassau, suffolk]
+    domains: [historic_preservation]
+    auth: none
+  - id: nys-dec-mapper
+    title: DECinfo Locator
+    publisher: New York State Department of Environmental Conservation
+    authority: primary
+    kind: portal
+    url: https://gisservices.dec.ny.gov/gis/dil/
+    smoke_url: https://gisservices.dec.ny.gov/gis/dil/
+    regions: [nyc, westchester, nassau, suffolk]
+    domains: [environmental_hazards]
+    auth: none
+
+  - id: nyc-mappluto
+    title: MapPLUTO
+    publisher: NYC Department of City Planning
+    authority: primary
+    kind: api
+    url: https://www.nyc.gov/site/planning/data-maps/open-data/dwn-pluto-mappluto.page
+    smoke_url: https://data.cityofnewyork.us/resource/64uk-42ks.json?$limit=1
+    regions: [nyc]
+    domains: [site_identity, existing_conditions, zoning_land_use, site_design_intelligence]
+    auth: none
+  - id: nyc-zoning-gis
+    title: NYC Zoning GIS Data
+    publisher: NYC Department of City Planning
+    authority: primary
+    kind: dataset
+    url: https://data.cityofnewyork.us/City-Government/Zoning-GIS-Data-Geodatabase/mm69-vrje
+    smoke_url: https://data.cityofnewyork.us/api/views/mm69-vrje
+    regions: [nyc]
+    domains: [zoning_land_use, planning_change_context, site_design_intelligence]
+    auth: none
+  - id: nyc-zoning-tax-lots
+    title: NYC Zoning Tax Lot Database
+    publisher: NYC Department of City Planning
+    authority: primary
+    kind: api
+    url: https://data.cityofnewyork.us/City-Government/NYC-Zoning-Tax-Lot-Database/fdkv-4t4z
+    smoke_url: https://data.cityofnewyork.us/resource/fdkv-4t4z.json?$limit=1
+    regions: [nyc]
+    domains: [site_identity, zoning_land_use]
+    auth: none
+  - id: nyc-zoning-resolution
+    title: NYC Zoning Resolution
+    publisher: NYC Department of City Planning
+    authority: primary
+    kind: code
+    url: https://zr.planning.nyc.gov/
+    smoke_url: https://zr.planning.nyc.gov/
+    regions: [nyc]
+    domains: [zoning_land_use]
+    auth: none
+  - id: nyc-zola
+    title: ZoLa Zoning and Land Use Map
+    publisher: NYC Department of City Planning
+    authority: primary
+    kind: portal
+    url: https://zola.planning.nyc.gov/
+    smoke_url: https://zola.planning.nyc.gov/
+    regions: [nyc]
+    domains: [zoning_land_use, planning_change_context, existing_conditions]
+    auth: none
+  - id: nyc-construction-codes
+    title: NYC Construction Codes
+    publisher: NYC Department of Buildings
+    authority: primary
+    kind: code
+    url: https://www.nyc.gov/site/buildings/codes/2022-construction-codes.page
+    smoke_url: https://www.nyc.gov/site/buildings/codes/2022-construction-codes.page
+    regions: [nyc]
+    domains: [building_code_accessibility]
+    auth: none
+  - id: nyc-energy-code
+    title: NYC Energy Conservation Code
+    publisher: NYC Department of Buildings
+    authority: primary
+    kind: code
+    url: https://www.nyc.gov/site/buildings/codes/nyc-energy-conservation-code.page
+    smoke_url: https://www.nyc.gov/site/buildings/codes/nyc-energy-conservation-code.page
+    regions: [nyc]
+    domains: [energy]
+    auth: none
+  - id: nyc-dob-open-data
+    title: Department of Buildings public records and open data
+    publisher: NYC Department of Buildings
+    authority: primary
+    kind: catalog
+    url: https://www.nyc.gov/site/buildings/dob/open-data.page
+    smoke_url: https://data.cityofnewyork.us/resource/ipu4-2q9a.json?$limit=1
+    regions: [nyc]
+    domains: [approvals_property_records, building_code_accessibility, execution_plan]
+    auth: none
+  - id: nyc-dob-now-approved-permits
+    title: DOB NOW Build Approved Permits
+    publisher: NYC Department of Buildings
+    authority: primary
+    kind: api
+    url: https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Build-Approved-Permits/rbx6-tga4
+    smoke_url: https://data.cityofnewyork.us/resource/rbx6-tga4.json?$limit=1
+    regions: [nyc]
+    domains: [approvals_property_records, existing_conditions, execution_plan]
+    auth: none
+  - id: nyc-dob-violations
+    title: Department of Buildings Violations
+    publisher: NYC Department of Buildings
+    authority: primary
+    kind: api
+    url: https://data.cityofnewyork.us/Housing-Development/DOB-Violations/3h2n-5cm9
+    smoke_url: https://data.cityofnewyork.us/resource/3h2n-5cm9.json?$limit=1
+    regions: [nyc]
+    domains: [approvals_property_records, existing_conditions, execution_plan]
+    auth: none
+  - id: nyc-landmarks
+    title: LPC Designated Properties
+    publisher: NYC Landmarks Preservation Commission
+    authority: primary
+    kind: portal
+    url: https://www.nyc.gov/site/lpc/designations/lpc-designated-properties.page
+    smoke_url: https://data.cityofnewyork.us/resource/7mgd-s57w.json?$limit=1
+    regions: [nyc]
+    domains: [historic_preservation]
+    auth: none
+  - id: nyc-environmental-planning
+    title: NYC Environmental and Flood Hazard Mappers
+    publisher: NYC Department of City Planning
+    authority: primary
+    kind: portal
+    url: https://www.nyc.gov/site/planning/data-maps/flood-hazard-mapper.page
+    smoke_url: https://www.nyc.gov/site/planning/data-maps/flood-hazard-mapper.page
+    regions: [nyc]
+    domains: [environmental_hazards, planning_change_context]
+    auth: none
+  - id: nyc-utilities-streets
+    title: NYC infrastructure, street and utility agency sources
+    publisher: City of New York
+    authority: primary
+    kind: discovery
+    url: https://maps.nyc.gov/nycmi/
+    smoke_url: https://maps.nyc.gov/nycmi/
+    regions: [nyc]
+    domains: [utilities_infrastructure, site_design_intelligence, execution_plan]
+    auth: none
+  - id: nyc-acris
+    title: Automated City Register Information System
+    publisher: NYC Department of Finance
+    authority: primary
+    kind: portal
+    url: https://a836-acris.nyc.gov/CP/
+    smoke_url: https://a836-acris.nyc.gov/CP/
+    regions: [nyc]
+    domains: [site_identity, private_constraints]
+    auth: none
+
+  - id: westchester-gis
+    title: Westchester County GIS
+    publisher: Westchester County
+    authority: primary
+    kind: portal
+    url: https://giswww.westchestergov.com/
+    smoke_url: https://giswww.westchestergov.com/
+    regions: [westchester]
+    domains: [site_identity, existing_conditions, environmental_hazards, site_design_intelligence]
+    auth: none
+  - id: westchester-planning-municipal
+    title: Westchester municipal planning and code source directory
+    publisher: Westchester County Department of Planning
+    authority: primary
+    kind: discovery
+    url: https://planning.westchestergov.com/
+    smoke_url: https://planning.westchestergov.com/
+    regions: [westchester]
+    domains: [zoning_land_use, approvals_property_records, planning_change_context, execution_plan]
+    auth: none
+  - id: westchester-clerk
+    title: Westchester County Clerk land records
+    publisher: Westchester County Clerk
+    authority: primary
+    kind: portal
+    url: https://www.westchesterclerk.com/land-records
+    smoke_url: https://www.westchesterclerk.com/land-records
+    regions: [westchester]
+    domains: [site_identity, private_constraints]
+    auth: none
+  - id: westchester-health-utilities
+    title: Westchester environmental health and utility records
+    publisher: Westchester County Department of Health
+    authority: primary
+    kind: discovery
+    url: https://health.westchestergov.com/
+    smoke_url: https://health.westchestergov.com/
+    regions: [westchester]
+    domains: [utilities_infrastructure, environmental_hazards]
+    auth: none
+
+  - id: nassau-assessment-gis
+    title: Nassau County assessment and land record viewer
+    publisher: Nassau County
+    authority: primary
+    kind: portal
+    url: https://lrv.nassaucountyny.gov/
+    smoke_url: https://lrv.nassaucountyny.gov/
+    regions: [nassau]
+    domains: [site_identity, existing_conditions, private_constraints]
+    auth: none
+  - id: nassau-planning-municipal
+    title: Nassau County planning and municipal source directory
+    publisher: Nassau County
+    authority: primary
+    kind: discovery
+    url: https://www.nassaucountyny.gov/1695/Planning-Commission
+    smoke_url: https://www.nassaucountyny.gov/1695/Planning-Commission
+    regions: [nassau]
+    domains: [zoning_land_use, approvals_property_records, planning_change_context, execution_plan]
+    auth: none
+  - id: nassau-public-works-health
+    title: Nassau public works and environmental health sources
+    publisher: Nassau County
+    authority: primary
+    kind: discovery
+    url: https://www.nassaucountyny.gov/1880/Public-Works
+    smoke_url: https://www.nassaucountyny.gov/1880/Public-Works
+    regions: [nassau]
+    domains: [utilities_infrastructure, environmental_hazards, site_design_intelligence]
+    auth: none
+
+  - id: suffolk-real-property
+    title: Suffolk County real property information
+    publisher: Suffolk County
+    authority: primary
+    kind: portal
+    url: https://www.suffolkcountyny.gov/Departments/Economic-Development-and-Planning/Real-Property-Tax-Service-Agency
+    smoke_url: https://www.suffolkcountyny.gov/Departments/Economic-Development-and-Planning/Real-Property-Tax-Service-Agency
+    regions: [suffolk]
+    domains: [site_identity, existing_conditions, private_constraints]
+    auth: none
+  - id: suffolk-tax-parcel-gis
+    title: Suffolk County Tax Parcel Polygon Service
+    publisher: Suffolk County GIS Open Data
+    authority: primary
+    kind: arcgis
+    url: https://gis.suffolkcountyny.gov/server/rest/services/LocalGovernmentSQLData/TaxParcelPolygon/FeatureServer/0
+    smoke_url: https://gis.suffolkcountyny.gov/server/rest/services/LocalGovernmentSQLData/TaxParcelPolygon/FeatureServer/0?f=pjson
+    regions: [suffolk]
+    domains: [site_identity, existing_conditions, private_constraints]
+    auth: none
+  - id: suffolk-planning-municipal
+    title: Suffolk County planning and municipal source directory
+    publisher: Suffolk County
+    authority: primary
+    kind: discovery
+    url: https://www.suffolkcountyny.gov/Departments/Economic-Development-and-Planning/Planning-and-Environment
+    smoke_url: https://www.suffolkcountyny.gov/Departments/Economic-Development-and-Planning/Planning-and-Environment
+    regions: [suffolk]
+    domains: [zoning_land_use, approvals_property_records, planning_change_context, execution_plan]
+    auth: none
+  - id: suffolk-health-public-works
+    title: Suffolk environmental health and infrastructure sources
+    publisher: Suffolk County
+    authority: primary
+    kind: discovery
+    url: https://www.suffolkcountyny.gov/Departments/Health-Services
+    smoke_url: https://www.suffolkcountyny.gov/Departments/Health-Services
+    regions: [suffolk]
+    domains: [utilities_infrastructure, environmental_hazards, site_design_intelligence]
+    auth: none
+
+  - id: ct-state-parcels
+    title: Connecticut CAMA and Parcel Layer
+    publisher: Connecticut GIS Office
+    authority: primary
+    kind: arcgis
+    url: https://portal.ct.gov/gis
+    smoke_url: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/arcgis/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer?f=pjson
+    regions: [fairfield]
+    domains: [site_identity, existing_conditions, private_constraints]
+    auth: none
+  - id: ct-state-building-code
+    title: Connecticut State Building Code
+    publisher: Connecticut Department of Administrative Services
+    authority: primary
+    kind: code
+    url: https://portal.ct.gov/das/office-of-state-building-inspector/connecticut-state-building-code
+    smoke_url: https://portal.ct.gov/das/services-for-agencies-and-municipalities/safety-codes-and-inspections
+    regions: [fairfield]
+    domains: [building_code_accessibility, energy]
+    auth: none
+  - id: ct-deep-gis
+    title: Connecticut Environmental Conditions Online
+    publisher: Connecticut Department of Energy and Environmental Protection and UConn CLEAR
+    authority: primary
+    kind: portal
+    url: https://cteco.uconn.edu/
+    smoke_url: https://cteco.uconn.edu/
+    regions: [fairfield]
+    domains: [environmental_hazards, site_design_intelligence]
+    auth: none
+  - id: ct-shpo
+    title: Connecticut State Historic Preservation Office
+    publisher: Connecticut Department of Economic and Community Development
+    authority: primary
+    kind: portal
+    url: https://portal.ct.gov/decd/content/historic-preservation/main-page
+    smoke_url: https://portal.ct.gov/decd/content/historic-preservation/main-page
+    regions: [fairfield]
+    domains: [historic_preservation]
+    auth: none
+  - id: ct-municipal-directory
+    title: Connecticut municipal government directory
+    publisher: State of Connecticut
+    authority: primary
+    kind: discovery
+    url: https://portal.ct.gov/government/cities-and-towns
+    smoke_url: https://portal.ct.gov/government/cities-and-towns
+    regions: [fairfield]
+    domains: [zoning_land_use, approvals_property_records, utilities_infrastructure, planning_change_context, execution_plan]
+    auth: none

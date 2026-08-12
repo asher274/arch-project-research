@@ -1,0 +1,8 @@
+{
+  "address": "350 Fifth Avenue, New York, NY 10118",
+  "work_types": ["interior_alteration"],
+  "existing_use": "office and observation",
+  "proposed_use": "office and observation",
+  "scope_narrative": "Describe the intended project scope.",
+  "tricky_components": []
+}
